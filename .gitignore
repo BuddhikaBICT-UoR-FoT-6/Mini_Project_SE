@@ -1,0 +1,30 @@
+# NetBeans
+/nbproject/private/
+/nbbuild/
+/dist/
+/build/
+/nbdist/
+/.nb-gradle/
+
+# Local javac output
+/out/
+
+# Logs / OS
+*.log
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Java build artifacts
+*.class
+*.jar
+*.war
+*.ear
+
+# IDEs
+/.idea/
+*.iml
+/.vscode/
+
+# Local JDBC driver (download yourself)
+/lib/mysql-connector-j*.jar
