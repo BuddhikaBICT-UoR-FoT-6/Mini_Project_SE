@@ -19,7 +19,7 @@ public class MyConnection {
             // Define the database URL, username, and password
             String url = "jdbc:mysql://localhost:3306/inventory";
             String username = "root";
-            String password = "";
+            String password = "1234";
 
             // Establish the connection
             connection = DriverManager.getConnection(url, username, password);

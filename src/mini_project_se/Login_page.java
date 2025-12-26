@@ -319,41 +319,26 @@ public class Login_page extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(null, "Please enter Password");
         }
         else{
+            if (conn == null) {
+                JOptionPane.showMessageDialog(null, "Database connection is not available. Please check MySQL and try again.");
+                return;
+            }
             try{
-                String sql = "SELECT * FROM user WHERE username =? AND password =?";
+                String sql = "SELECT name, usertype FROM users WHERE username = ? AND password = ?";
                 ps = conn.prepareStatement(sql);
                 ps.setString(1, uname);
                 ps.setString(2, pass);
                 rs = ps.executeQuery();
                 if(rs.next()){
-                    String name = rs.getString(4);
-                    String name1 = rs.getString(5);
-                    String des = rs.getString(6);
-                    String title = rs.getString(7);
+                    String name = rs.getString("name");
+                    String userType = rs.getString("usertype");
                     JOptionPane.showMessageDialog(null, "Login successful");
-                    if(des.equals("student")){
-                        MainFrame mf = new MainFrame(name,uname);
-                        mf.setStuDetails(uname);
-                        mf.setVisible(true);
-                        this.dispose();
-                        getregNo(uname);
-                        
-                    }
-                    else if(des.equals("admin")){
-                        MainFrame mf = new MainFrame(name, uname);
-                        mf.setVisible(true);
-                        this.dispose();
-                    }
-                    else if(des.equals("lecturer")){
-                        MainFrame mf = new MainFrame(name, uname);
-                        mf.setVisible(true);
-                        this.dispose();
-                    }
-                    else{
-                        MainFrame mff = new MainFrame();
-                        mff.setVisible(true);
-                        this.dispose();
-                    }
+                    // This project uses inventory roles (e.g., ADMINISTRATOR / EMPLOYEE).
+                    // For now, route both roles to the same main UI.
+                    MainFrame mf = new MainFrame(name, uname);
+                    mf.setVisible(true);
+                    this.dispose();
+                    // userType is available if you want role-specific UI later.
                     
                 }
                 else{
