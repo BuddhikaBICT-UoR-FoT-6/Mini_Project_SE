@@ -334,7 +334,7 @@ public class Login_page extends javax.swing.JFrame {
                     String userType = rs.getString("usertype");
                     JOptionPane.showMessageDialog(null, "Login successful");
                     // This project uses inventory roles (e.g., ADMINISTRATOR / EMPLOYEE).
-                    // For now, route both roles to the same main UI.
+                    // Route to the main dashboard.
                     MainFrame mf = new MainFrame(name, uname);
                     mf.setVisible(true);
                     this.dispose();

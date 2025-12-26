@@ -11,7 +11,12 @@ public class Reports_gui extends javax.swing.JFrame {
      * Creates new form Reports_gui
      */
     public Reports_gui() {
-        initComponents();
+        // Use the same in-dashboard reports UI, but hosted in a standalone window.
+        setContentPane(new ReportsPanel());
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        setTitle("Reports");
+        setSize(900, 520);
+        setLocationRelativeTo(null);
     }
 
     /**

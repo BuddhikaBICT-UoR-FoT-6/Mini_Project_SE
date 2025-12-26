@@ -33,6 +33,8 @@ import javax.swing.JFileChooser;
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
+import java.awt.BorderLayout;
+import java.util.Set;
 import javax.swing.RowFilter;
 import javax.swing.Timer;
 import javax.swing.filechooser.FileNameExtensionFilter;
@@ -65,6 +67,8 @@ public class MainFrame extends javax.swing.JFrame {
         
         
         conn = MyConnection.getConnection();
+        initInventoryTabs();
+        loadDashboardCounts();
         notice();
         attendance();
         setShape(new RoundRectangle2D.Double(0,0, getWidth(), getHeight(), 20, 20));
@@ -76,6 +80,8 @@ public class MainFrame extends javax.swing.JFrame {
         date(); //method call for date
         Time(); //method call for time
         conn = MyConnection.getConnection();
+        initInventoryTabs();
+        loadDashboardCounts();
         notice();
         this.uname = uname;
         setStuDetails(uname);
@@ -95,12 +101,80 @@ public class MainFrame extends javax.swing.JFrame {
         date(); //method call for date
         Time(); //method call for time
         conn = MyConnection.getConnection();
+        initInventoryTabs();
+        loadDashboardCounts();
         notice();
         setShape(new RoundRectangle2D.Double(0,0, getWidth(), getHeight(), 20, 20));
         uname = name;
         setStuDetails(name);
         name_label.setText("Welcome "+ " Mr. " + " " + name);
         loadComboBox();
+    }
+
+    private void initInventoryTabs() {
+        // Products
+        Tab2.removeAll();
+        Tab2.setLayout(new BorderLayout());
+        Tab2.add(new DbTablePanel("Products", "SELECT * FROM products"), BorderLayout.CENTER);
+
+        // Users (hide password)
+        Tab3.removeAll();
+        Tab3.setLayout(new BorderLayout());
+        Tab3.add(new DbTablePanel("Users", "SELECT * FROM users", Set.of("password")), BorderLayout.CENTER);
+
+        // Customers
+        Tab4.removeAll();
+        Tab4.setLayout(new BorderLayout());
+        Tab4.add(new DbTablePanel("Customers", "SELECT * FROM customers"), BorderLayout.CENTER);
+
+        // Suppliers
+        Tab5.removeAll();
+        Tab5.setLayout(new BorderLayout());
+        Tab5.add(new DbTablePanel("Suppliers", "SELECT * FROM suppliers"), BorderLayout.CENTER);
+
+        // Sales
+        Tab6.removeAll();
+        Tab6.setLayout(new BorderLayout());
+        Tab6.add(new DbTablePanel("Sales", "SELECT * FROM salesinfo"), BorderLayout.CENTER);
+
+        // Purchase
+        Tab7.removeAll();
+        Tab7.setLayout(new BorderLayout());
+        Tab7.add(new DbTablePanel("Purchase", "SELECT * FROM purchaseinfo"), BorderLayout.CENTER);
+
+        // Reports (in-dashboard)
+        Tab8.removeAll();
+        Tab8.setLayout(new BorderLayout());
+        Tab8.add(new ReportsPanel(), BorderLayout.CENTER);
+
+        Tab2.revalidate();
+        Tab3.revalidate();
+        Tab4.revalidate();
+        Tab5.revalidate();
+        Tab6.revalidate();
+        Tab7.revalidate();
+        Tab8.revalidate();
+    }
+
+    private void loadDashboardCounts() {
+        if (conn == null) {
+            return;
+        }
+        try {
+            jLabel1.setText(String.valueOf(count("users")));
+            jLabel5.setText(String.valueOf(count("suppliers")));
+            jLabel7.setText(String.valueOf(count("customers")));
+        } catch (Exception ignored) {
+            // Keep dashboard usable even if counts fail.
+        }
+    }
+
+    private int count(String table) throws SQLException {
+        String sql = "SELECT COUNT(*) AS c FROM " + table;
+        try (PreparedStatement pst = conn.prepareStatement(sql);
+             ResultSet rsLocal = pst.executeQuery()) {
+            return rsLocal.next() ? rsLocal.getInt("c") : 0;
+        }
     }
     
     //my profile data set
@@ -1241,8 +1315,8 @@ public class MainFrame extends javax.swing.JFrame {
         // TODO add your handling code here:
         Tab1.setVisible(false);
         Tab2.setVisible(false);
-        Tab3.setVisible(false);
-        Tab4.setVisible(true); 
+        Tab3.setVisible(true);
+        Tab4.setVisible(false); 
         Tab5.setVisible(false);
         Tab6.setVisible(false);
         Tab7.setVisible(false);
@@ -1267,8 +1341,8 @@ public class MainFrame extends javax.swing.JFrame {
         // TODO add your handling code here:
         Tab1.setVisible(false);
         Tab2.setVisible(false);
-        Tab3.setVisible(true);
-        Tab4.setVisible(false); 
+        Tab3.setVisible(false);
+        Tab4.setVisible(true); 
         Tab5.setVisible(false);
         Tab6.setVisible(false);
         Tab7.setVisible(false);
@@ -1283,8 +1357,8 @@ public class MainFrame extends javax.swing.JFrame {
         Tab3.setVisible(false);
         Tab4.setVisible(false); 
         Tab5.setVisible(false);
-        Tab6.setVisible(false);
-        Tab7.setVisible(true);
+        Tab6.setVisible(true);
+        Tab7.setVisible(false);
         Tab8.setVisible(false);
         Tab9.setVisible(false);
     }//GEN-LAST:event_jPanel4MouseClicked
@@ -1296,8 +1370,8 @@ public class MainFrame extends javax.swing.JFrame {
         Tab3.setVisible(false);
         Tab4.setVisible(false); 
         Tab5.setVisible(false);
-        Tab6.setVisible(true);
-        Tab7.setVisible(false);
+        Tab6.setVisible(false);
+        Tab7.setVisible(true);
         Tab8.setVisible(false);
         Tab9.setVisible(false);
     }//GEN-LAST:event_jPanel8MouseClicked
